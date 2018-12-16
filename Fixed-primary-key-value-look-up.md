@@ -12,7 +12,11 @@ Code enforcement action requests are required to have a status. The reference bu
 * Investigated; no violation found
 * Invalid request
 
-It just so happens that these were the first five status values inputted into the table named `ceactionrequeststatus` so their primary key values ranged from 1 to 5. Your version of the database data may not have these same ID values, especially if you decide to add a new status in addition to these five after the initial brain dump.
+It just so happens that these were the first five status values inputted into the table named `ceactionrequeststatus` so their primary key values ranged from 1 to 5.
+
+![PGAdminIII screen shot](https://github.com/TechnologyRediscovery/codeconnect/blob/occ1/codeconnect/documentation/img/actionRequestStatusPK.png)
+
+Your version of the database data may not have these same ID values, especially if you decide to add a new status in addition to these five after the initial brain dump.
 
 ### Hunting for fixed values in Java is no fun
 We might be tempted to hard code a database utility table entry's primary key directly into the Java code, since it's super fast and works for testing. The following example shows controlling an if-block by checking the status of the selected request.
@@ -20,7 +24,7 @@ We might be tempted to hard code a database utility table entry's primary key di
 ```
     public boolean isActionsAllowedOnSelectedRequest() {
         actionsAllowedOnSelectedRequest = true;
-        if(selectedRequest.getRequestStatus().getStatusID() == 1){
+        if(selectedRequest.getRequestStatus().getStatusID() == 1){ // <---- MAGIC HARD-CODED NUMBER :(
             actionsAllowedOnSelectedRequest = false;
         }
         return actionsAllowedOnSelectedRequest;
