@@ -38,7 +38,7 @@ Second, if the primary key of the record representing the "unprocessed" status o
 ## A better way: link Java to the DB with text files
 To avoid changing Java when a database ID changes (incident to changing how various database table values are used), database primary keys are stored in a text file that Java knows how to read and we can access programatically as needed.
 
-Take a [look at the text file in the repo][../blob/occ1/src/main/webapp/WEB-INF/classes/dbFixedValueLookup.properties] which contains key-value pairs.
+Take a [look at the text file in the repo](../blob/occ1/src/main/webapp/WEB-INF/classes/dbFixedValueLookup.properties) which contains key-value pairs.
 
 
  coding the primary key values of any database table into java code, since java is compiled and loaded all at once by the JVM. This means if any of the database table values change, a change in the Java is also required. 
