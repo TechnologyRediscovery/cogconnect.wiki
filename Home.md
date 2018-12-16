@@ -4,9 +4,9 @@ Build instructions, municipal configuration process, and function documentation.
 # Build sequence
 
 # No space
-- [] sample checklist item
-- [] sample checklist item
-- [] sample checklist item
+- [ ] sample checklist item
+- [X] sample checklist item
+- [ ] sample checklist item
 - [x] Finish my changes
 - [ ] Push my commits to GitHub
 - [ ] Open a pull request
