@@ -1,5 +1,8 @@
 One way the database and java code are connected involves assigning status values to various Objects that correspond with primary keys in utility tables.
 
+### Skills required
+This is a high-level example that requires understanding basics of inheriting methods from superclasses, the interaction between our application code and the JSF system, and nested method calls.
+
 # Code enforcement action request example:
 
 Code enforcement action requests are required to have a status. The reference build contains 5 of these statuses:
@@ -73,11 +76,11 @@ With our resource bundle object available, we can grab the VALUE listed in the t
 ```
 .getString("actionRequestInitialStatusCode")
 ```
-Since text files don't have data typing associated with them, we'll get back the 1 as a character, which we parse into an integer for use in the comparison which controls the if block.
+Since text files don't have data typing associated with them, we'll get back the 1 as a String, which we parse into an integer primitive for use in the comparison which controls the if block.
 ```
 Integer.parseInt(...all that other code...) // not compilable java!
 ```
-### Worth the work?
+### Was it worth the work?
 Remember, writing code that is less brittle is an honorable goal. By learning the pattern of where to store fixed values and how to access them in Java, we have a tool for creating a system that's able to cope with changes in the database with minimal need to recompile our entire Java code base.
 
 ### Reduce technical skills required for changes
